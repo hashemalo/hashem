@@ -30,7 +30,8 @@
         <p class="lede">
           Each artifact below is something I built or wrote, followed by a contextual
           statement: the background, what I learned, the skills it took, and where
-          those skills transfer. The orange tags mark which of my
+          those skills transfer. These are the four criteria from our ENGL393 Analyzing
+          Contextual Statements activity. The orange tags mark which of my
           <a href="/engl393#main">three commitments</a> the piece shows most clearly.
         </p>
         <ul class="toc">
@@ -40,6 +41,7 @@
           <li><a href="#crossie">4 · Crossie</a></li>
           <li><a href="#rbzi">5 · RBZI</a></li>
           <li><a href="#agenda">6 · Research agenda</a></li>
+          <li><a href="#outcomes">Learning outcomes map</a></li>
         </ul>
       </div>
     </div>
@@ -284,8 +286,9 @@
             <p>
               The hardest part to explain was where things happen. A Chrome extension splits
               work across a content script, an iframe, and a background service worker, and a
-              new contributor gets lost without a map. Writing the architecture section made
-              me fix boundaries in the code that I couldn't explain cleanly in prose.
+              new contributor gets lost without a map. Writing the architecture section forced
+              me to state each component's job in one sentence, which turned out to be a good test
+              of whether the design itself was clean.
             </p>
           </div>
           <div>
@@ -338,7 +341,6 @@
         <div class="context">
           <div>
             <h3>Background</h3>
-            <!-- CONFIRM: personal connection to Arabizi; edit to match your experience -->
             <p>
               Many Arabic speakers text in “Arabizi,” using Latin letters and numbers for
               sounds English doesn't have (3 for ع, 7 for ح). It's how a lot of real
@@ -415,10 +417,12 @@
           <div>
             <h3>Background</h3>
             <p>
-              My mentor reads updates between other commitments. Early on, my updates were long
-              narratives that buried the one thing I needed from them. The format came out of
-              that problem: it splits <em>what happened</em> from <em>what it means</em>, and it
-              always ends with a clear ask.
+              My mentor reads updates between other commitments, and a long narrative update makes
+              a busy reader hunt for the one thing that needs a response. The format solves that
+              problem: it splits <em>what happened</em> from <em>what it means</em>, and it always
+              ends with a clear ask. The project behind it also produced a
+              <a href="/blog/fine-tuning-on-rewritten-reasoning">published blog post</a> on making
+              AI reasoning monitorable.
             </p>
           </div>
           <div>
@@ -448,6 +452,26 @@
         </div>
         <p class="meta" style="margin-top:1rem">The document itself is private to my mentor and me, so the format is reproduced here instead.</p>
       </article>
+
+
+      <section class="artifact" id="outcomes" style="padding-bottom:1.5rem">
+        <p class="eyebrow">Learning outcomes map</p>
+        <h2>How the artifacts connect to what I set out to learn</h2>
+        <p class="meta">Built from the ENGL393 “Connecting Learning Outcomes to Artifacts” activity: each learning outcome in my own words, the specific skills behind it, and the artifacts that show it.</p>
+        <div style="overflow-x:auto">
+        <table class="outcomes">
+          <thead><tr><th>Learning outcome (my words)</th><th>Specific skills</th><th>Artifacts</th></tr></thead>
+          <tbody>
+            <tr><td>Design experiments that can actually prove me wrong</td><td>Controls, fixed selection rules, held-out tests, significance testing</td><td><a href="#detectors">2</a>, <a href="#steering">3</a></td></tr>
+            <tr><td>Understand ML methods well enough to rebuild them</td><td>Reading papers closely, reimplementation, parameter sweeps</td><td><a href="#repro">1</a>, <a href="#steering">3</a></td></tr>
+            <tr><td>Build complete, working software for real users</td><td>Full-stack development, auth, real-time data, NLP pipelines</td><td><a href="#crossie">4</a>, <a href="#rbzi">5</a></td></tr>
+            <tr><td>Communicate technical work to different audiences</td><td>READMEs, design plans, plain-language status updates</td><td><a href="#repro">1</a>, <a href="#crossie">4</a>, <a href="#agenda">6</a></td></tr>
+            <tr><td>Report results honestly, including failures</td><td>Leading with the answer, documenting judgment calls and limitations</td><td><a href="#repro">1</a>, <a href="#detectors">2</a>, <a href="#steering">3</a></td></tr>
+            <tr><td>Work on problems that help people at scale</td><td>AI safety research, tools for underserved language communities</td><td><a href="#steering">3</a>, <a href="#rbzi">5</a>, <a href="#agenda">6</a></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
 
       <div class="next-prev">
         <a class="btn ghost" href="/engl393">← Home</a>

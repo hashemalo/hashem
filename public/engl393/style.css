@@ -313,3 +313,9 @@ section { padding: 1rem 0 2rem; }
 
 /* Prevent grid children from forcing horizontal overflow on small screens */
 .hero .wrap > *, .video-grid > *, .themes > *, .cards > *, .context > *, .compare > * { min-width: 0; }
+
+/* Learning outcomes table */
+.outcomes { width: 100%; border-collapse: collapse; font-size: 0.93rem; margin-top: 0.5rem; }
+.outcomes th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); padding: 0.5rem 0.75rem; border-bottom: 2px solid var(--border); }
+.outcomes td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.outcomes td:last-child { white-space: nowrap; }
