@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build It, Test It, Say What Happened | Hashem Alomar, ENGL393 ePortfolio</title>
+  <meta name="description" content="ENGL393 ePortfolio of Hashem Alomar: technical projects and writing about honest, reader-first technical communication." />
+  <link rel="stylesheet" href="/engl393/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/engl393">Hashem Alomar <span>·</span> ePortfolio</a>
+      <nav aria-label="Portfolio">
+        <a href="/engl393" aria-current="page">Home</a>
+        <a href="/engl393/artifacts">Artifacts</a>
+        <a href="/engl393/essay">Reflective Essay</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">ENGL393 · Technical Writing · ePortfolio</p>
+          <h1>Build it, test it, and say what actually happened.</h1>
+          <p class="lede">
+            I'm Hashem Alomar, a Computer Science (Machine Learning) and Mathematics
+            student at the University of Maryland. I build software and run machine
+            learning experiments, and this portfolio is about the writing that goes with
+            them: the READMEs, write-ups, and reports where I explain what I did and
+            what I found, including the parts that didn't work. Right now I'm focused on
+            AI safety research: work that is challenging and aimed at helping AI go well for people.
+          </p>
+          <div class="btn-row">
+            <a class="btn primary" href="/engl393/artifacts">Explore the artifacts</a>
+            <a class="btn ghost" href="/engl393/essay">Read the reflection</a>
+          </div>
+        </div>
+        <img class="portrait" src="/engl393/img/profile.jpg" alt="Portrait of Hashem Alomar" />
+      </div>
+    </div>
+
+    <!-- Video + purpose -->
+    <div class="band">
+      <div class="wrap">
+        <div class="video-grid">
+          <div>
+            <p class="eyebrow">Start here</p>
+            <h2>Welcome</h2>
+            <div class="video">
+              <video controls preload="metadata" playsinline poster="/engl393/img/video-poster.jpg">
+                <source src="/engl393/video/welcome.mp4" type="video/mp4" />
+                Your browser can't play this video. <a href="/engl393/video/welcome.mp4">Download it instead</a>.
+              </video>
+            </div>
+          </div>
+          <div>
+            <h2>Why this portfolio exists</h2>
+            <p>
+              This ePortfolio collects six pieces of technical work from the last two
+              years. It shows what I can build, and it also shows how I communicate
+              that work to the people who have to read it, reuse it, or make decisions
+              from it.
+            </p>
+            <p>
+              Each artifact comes with a contextual statement covering the background,
+              what I learned, the skills involved, and where those skills carry over.
+              The <a href="/engl393/essay">reflective essay</a> explains the values
+              behind them, and how they led me from software engineering toward AI
+              safety research.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Values -->
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">What I value</p>
+        <h2 style="margin-top:0">Three commitments run through everything here</h2>
+        <div class="themes">
+          <article class="theme">
+            <span class="num">01</span>
+            <h3>Honesty over a good story</h3>
+            <p>
+              I report the result I got, not the one I hoped for. Null results,
+              refuted hypotheses, and limitations go in the write-up, near the top.
+            </p>
+          </article>
+          <article class="theme">
+            <span class="num">02</span>
+            <h3>Write for the reader</h3>
+            <p>
+              Lead with the answer, define the terms, and show your judgment calls,
+              so someone else can check, repeat, or build on the work without
+              having to ask me.
+            </p>
+          </article>
+          <article class="theme">
+            <span class="num">03</span>
+            <h3>Build to understand</h3>
+            <p>
+              I learn a system by rebuilding it or testing it directly. Reading about
+              it isn't enough for me, and that habit shapes both my code and my prose.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Artifacts preview -->
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">The artifacts</p>
+        <h2 style="margin-top:0">Six pieces, three kinds of audience</h2>
+        <p class="muted" style="color:var(--muted);max-width:44em">
+          Researchers who need to reproduce a result, users who need to install
+          and use a tool, and a mentor who needs a quick update on a project.
+          Each audience asks for a different kind of writing.
+        </p>
+        <div class="cards">
+          <a class="card" href="/engl393/artifacts#repro">
+            <span class="kind">Research reproduction</span>
+            <h3>Rebuilding a paper whose code was never released</h3>
+            <p>An ICLR 2024 experiment rebuilt from the paper's text alone, with every judgment call written down.</p>
+            <span class="more">Read more →</span>
+          </a>
+          <a class="card" href="/engl393/artifacts#detectors">
+            <span class="kind">Experiment report</span>
+            <h3>A hypothesis I refuted, reported in the first line</h3>
+            <p>Do attacks on AI-text detectors transfer better with more guides? No, and the README leads with that answer.</p>
+            <span class="more">Read more →</span>
+          </a>
+          <a class="card" href="/engl393/artifacts#steering">
+            <span class="kind">Experiment report</span>
+            <h3>Steering a model's chain of thought</h3>
+            <p>A selection rule fixed before testing, a random-vector control, and confidence intervals on every number.</p>
+            <span class="more">Read more →</span>
+          </a>
+          <a class="card" href="/engl393/artifacts#crossie">
+            <span class="kind">Software + documentation</span>
+            <h3>Crossie: annotate any webpage</h3>
+            <p>A Chrome extension with real-time collaboration, plus the architecture docs a new developer would need.</p>
+            <span class="more">Read more →</span>
+          </a>
+          <a class="card" href="/engl393/artifacts#rbzi">
+            <span class="kind">Language tool + design plan</span>
+            <h3>RBZI: Arabizi → Arabic</h3>
+            <p>A transliteration engine for the way many Arabic speakers actually type, and a plan to turn it into an iOS keyboard.</p>
+            <span class="more">Read more →</span>
+          </a>
+          <a class="card" href="/engl393/artifacts#agenda">
+            <span class="kind">Workplace writing</span>
+            <h3>A research agenda written for a mentor</h3>
+            <p>A living document with a six-line daily update format, written so a busy reader needs no extra context.</p>
+            <span class="more">Read more →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to navigate -->
+    <section>
+      <div class="narrow">
+        <h2>How to read this portfolio</h2>
+        <ol class="roadmap">
+          <li><div><strong>Watch the welcome video</strong> above for a two-minute tour.</div></li>
+          <li><div><strong>Browse the <a href="/engl393/artifacts">artifacts</a>.</strong> Each one has its background, what I learned, the skills involved, and how those skills transfer.</div></li>
+          <li><div><strong>Finish with the <a href="/engl393/essay">reflective essay</a></strong>, which traces my shift from a software engineering internship toward AI safety research, and what I learned I need from my work.</div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Hashem Alomar · ENGL393, University of Maryland</span>
+      <span>
+        <a href="https://github.com/hashemalo" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="mailto:halomar@umd.edu">halomar@umd.edu</a> ·
+        <a href="/">Main site</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Artifacts | Hashem Alomar, ENGL393 ePortfolio</title>
+  <meta name="description" content="Six artifacts with contextual statements: research reproductions, experiment reports, software documentation, and workplace writing." />
+  <link rel="stylesheet" href="/engl393/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/engl393">Hashem Alomar <span>·</span> ePortfolio</a>
+      <nav aria-label="Portfolio">
+        <a href="/engl393">Home</a>
+        <a href="/engl393/artifacts" aria-current="page">Artifacts</a>
+        <a href="/engl393/essay">Reflective Essay</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Artifacts &amp; contextual statements</p>
+        <h1>Six pieces of work, and what each one taught me</h1>
+        <p class="lede">
+          Each artifact below is something I built or wrote, followed by a contextual
+          statement: the background, what I learned, the skills it took, and where
+          those skills transfer. The orange tags mark which of my
+          <a href="/engl393#main">three commitments</a> the piece shows most clearly.
+        </p>
+        <ul class="toc">
+          <li><a href="#repro">1 · Reproducing a paper</a></li>
+          <li><a href="#detectors">2 · Detector transfer</a></li>
+          <li><a href="#steering">3 · CoT steering</a></li>
+          <li><a href="#crossie">4 · Crossie</a></li>
+          <li><a href="#rbzi">5 · RBZI</a></li>
+          <li><a href="#agenda">6 · Research agenda</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap">
+
+      <!-- 1. Reproduction -->
+      <article class="artifact" id="repro">
+        <header>
+          <div>
+            <p class="eyebrow">Artifact 1 · Research reproduction</p>
+            <h2>Reproducing “Rethinking Adversarial Policies” without the authors' code</h2>
+          </div>
+        </header>
+        <p class="meta">Summer 2026 · Python, OpenSpiel, PyTorch · Audience: ML researchers who want to check or extend the result</p>
+        <ul class="tags">
+          <li class="value">Build to understand</li>
+          <li class="value">Write for the reader</li>
+          <li>Reproducibility</li><li>Documentation</li><li>Reinforcement learning</li>
+        </ul>
+
+        <figure class="figure">
+          <img src="/engl393/img/repro.png" alt="Ten line plots showing the victim policy's exploitability falling over training episodes, for two algorithms and five learning rates" loading="lazy" />
+          <figcaption>Pilot run of the paper's Figure 2: the victim's exploitability in Kuhn Poker over training, for every pairing of learning rates (RPG top, A2C bottom). Lower means closer to optimal play.</figcaption>
+        </figure>
+
+        <div class="context">
+          <div>
+            <h3>Background</h3>
+            <p>
+              Liu et al.'s ICLR 2024 paper argues that letting an adversary learn faster
+              than its victim makes adversarial training work better. I wanted to test
+              that claim, but the official repository turned out to be empty, with no code
+              anywhere. So I rebuilt the Kuhn Poker experiment from the paper's text alone.
+              The key clue was in Appendix E.3: its hyperparameters exactly match the
+              defaults of OpenSpiel's policy-gradient module, which told me what the
+              authors had built on.
+            </p>
+          </div>
+          <div>
+            <h3>What I learned</h3>
+            <p>
+              Papers leave out more than they seem to. I had to choose the critic's
+              learning rate, which player is the victim, how often the best-response
+              oracle updates, and how to normalize exploitability. Choices like these can
+              change the curves, so I learned to treat each one as a finding and write it
+              down rather than quietly picking something.
+            </p>
+          </div>
+          <div>
+            <h3>Skills</h3>
+            <p>
+              Close reading of technical prose; reverse-engineering design decisions from
+              partial evidence; designing a 300-run parameter sweep; writing a README
+              that lets a stranger set up, run, and plot the experiment in four commands.
+            </p>
+          </div>
+          <div>
+            <h3>Transfer</h3>
+            <p>
+              Any job that inherits undocumented work (a legacy codebase, a predecessor's
+              analysis, a vendor's spec) needs the same move: reconstruct intent from
+              evidence, then write down your assumptions so the next person doesn't have
+              to guess. The README's “Notes / judgment calls” section is a habit I now
+              bring to every project.
+            </p>
+          </div>
+        </div>
+        <div class="artifact-links">
+          <a class="btn ghost" href="https://github.com/hashemalo/rethinking-adversarial-policies-repro" target="_blank" rel="noopener">View the repository →</a>
+        </div>
+      </article>
+
+      <!-- 2. Detector transfer -->
+      <article class="artifact" id="detectors">
+        <header>
+          <div>
+            <p class="eyebrow">Artifact 2 · Experiment report</p>
+            <h2>Paraphrase attacks on AI-text detectors: a hypothesis I refuted</h2>
+          </div>
+        </header>
+        <p class="meta">Summer 2026 · Python, DIPPER, RAID benchmark, one A100 GPU · Audience: AI-safety researchers and people who deploy detectors</p>
+        <ul class="tags">
+          <li class="value">Honesty over a good story</li>
+          <li class="value">Write for the reader</li>
+          <li>Experimental design</li><li>Statistics</li><li>Data reporting</li>
+        </ul>
+
+        <div class="findings">
+          <strong>The README's first line answers its question:</strong> “Does optimising a paraphrase
+          against several AI-text detectors make the evasion transfer better to a detector that
+          never took part? <strong>No.</strong>” One well-chosen guide detector beat an ensemble of
+          three by a factor of two (McNemar χ² = 9.14, p = 0.0025), and how much an attack transfers
+          depends on how <em>mechanistically similar</em> the two detectors are.
+        </div>
+
+        <div class="context">
+          <div>
+            <h3>Background</h3>
+            <p>
+              Schools and platforms use AI-text detectors, and attackers try to beat them by
+              paraphrasing. I expected that optimizing a paraphrase against <em>more</em>
+              detectors would make it slip past an unseen one more easily. I tested this on
+              200 AI-written and 200 human-written passages, across four leave-one-out folds,
+              with a fidelity floor so the paraphrases still meant the same thing as the
+              originals.
+            </p>
+          </div>
+          <div>
+            <h3>What I learned</h3>
+            <p>
+              My hypothesis was wrong, and the write-up says so in its first line. Working out
+              <em>why</em> it was wrong turned out to be the real result. I also learned that
+              the standard metric (AUROC) can hide the effect: one detector's AUROC went
+              <em>up</em> while its detection at a realistic threshold fell 33%. Picking the
+              metric is itself a writing decision, because it decides what readers will
+              believe.
+            </p>
+          </div>
+          <div>
+            <h3>Skills</h3>
+            <p>
+              Hypothesis-driven design with controls; paired significance testing; turning
+              findings into practical takeaways for two audiences (attackers and defenders);
+              a “Method” section that flags the two design choices that most affect the
+              result.
+            </p>
+          </div>
+          <div>
+            <h3>Transfer</h3>
+            <p>
+              The same skills apply to a product team reading an A/B test that went the
+              wrong way, or a policy brief whose evidence doesn't support the expected
+              policy. Lead with the answer, explain the mechanism, and name the metric that
+              would have misled you.
+            </p>
+          </div>
+        </div>
+        <div class="artifact-links">
+          <a class="btn ghost" href="https://github.com/hashemalo/detector-transfer-experiment" target="_blank" rel="noopener">View the report →</a>
+        </div>
+      </article>
+
+      <!-- 3. Steering -->
+      <article class="artifact" id="steering">
+        <header>
+          <div>
+            <p class="eyebrow">Artifact 3 · Experiment report</p>
+            <h2>Steering a reasoning model's chain of thought</h2>
+          </div>
+        </header>
+        <p class="meta">Fall 2026 · Python, PyTorch, Qwen3-8B · Audience: interpretability researchers</p>
+        <ul class="tags">
+          <li class="value">Honesty over a good story</li>
+          <li class="value">Build to understand</li>
+          <li>Pre-registration</li><li>Data visualization</li><li>Interpretability</li>
+        </ul>
+
+        <figure class="figure">
+          <img src="/engl393/img/steering.png" alt="Results chart: strict compliance with the lowercase-thinking rule for each steering condition on the held-out test set" loading="lazy" />
+          <figcaption>Held-out test results: steering inside the model's reasoning raised compliance with a “think only in lowercase” instruction from 3.5% to 93%. A random vector of the same size did nothing.</figcaption>
+        </figure>
+
+        <div class="context">
+          <div>
+            <h3>Background</h3>
+            <p>
+              Reasoning models are bad at following instructions about their own thinking.
+              I tested whether <em>activation steering</em>, which adds a direction to the
+              model's internal state, could fix that, and compared three ways of building
+              that direction, including a method from published work (Stolfo et al., 2024).
+            </p>
+          </div>
+          <div>
+            <h3>What I learned</h3>
+            <p>
+              The published method never worked. Every setting that “helped” did so by
+              making the model stop thinking or just announce the rule. What did work was
+              a style push, not an “obey” signal. Because I'd written the selection rule
+              down <em>before</em> looking at the test set, I could trust that result
+              instead of wondering whether I'd tuned my way into it.
+            </p>
+          </div>
+          <div>
+            <h3>Skills</h3>
+            <p>
+              Writing success criteria in advance; building controls (a random vector) that
+              rule out easy explanations; reporting 95% confidence intervals and the
+              accuracy cost alongside the headline number; turning dense results into a
+              numbered “What it says” section.
+            </p>
+          </div>
+          <div>
+            <h3>Transfer</h3>
+            <p>
+              Setting the success criteria before the evidence comes in works anywhere a
+              team can fool itself: product launches, hiring rubrics, grant evaluations.
+              Reporting the cost next to the win (here, an accuracy drop) is what makes a
+              recommendation trustworthy to a decision-maker.
+            </p>
+          </div>
+        </div>
+        <div class="artifact-links">
+          <a class="btn ghost" href="https://github.com/hashemalo/cot-instruction-steering" target="_blank" rel="noopener">View the report →</a>
+        </div>
+      </article>
+
+      <!-- 4. Crossie -->
+      <article class="artifact" id="crossie">
+        <header>
+          <div>
+            <p class="eyebrow">Artifact 4 · Software + technical documentation</p>
+            <h2>Crossie: a Chrome extension for annotating any webpage</h2>
+          </div>
+        </header>
+        <p class="meta">Summer 2025 · React, TypeScript, Supabase, Chrome Extensions API · Audience: end users and future contributors</p>
+        <ul class="tags">
+          <li class="value">Write for the reader</li>
+          <li class="value">Build to understand</li>
+          <li>Product design</li><li>Architecture docs</li><li>Full-stack</li>
+        </ul>
+
+        <div class="logo-row">
+          <img src="/engl393/img/crossie.png" alt="Crossie logo" loading="lazy" />
+          <p style="margin:0;color:var(--muted)">
+            Highlight text on any site, leave a comment in a sidebar, and see other people's
+            annotations appear in real time.
+          </p>
+        </div>
+
+        <div class="context">
+          <div>
+            <h3>Background</h3>
+            <p>
+              I wanted a way to discuss a webpage <em>on</em> the webpage. Crossie has two
+              parts: a browser extension that injects a sidebar into every site, and a web app
+              that handles Google sign-in. Supabase keeps everyone's annotations in sync live.
+            </p>
+          </div>
+          <div>
+            <h3>What I learned</h3>
+            <p>
+              The hardest part to explain was where things happen. A Chrome extension splits
+              work across a content script, an iframe, and a background service worker, and a
+              new contributor gets lost without a map. Writing the architecture section made
+              me fix boundaries in the code that I couldn't explain cleanly in prose.
+            </p>
+          </div>
+          <div>
+            <h3>Skills</h3>
+            <p>
+              Full-stack development; OAuth and token refresh; real-time data; and
+              documentation organized by component and responsibility, with a product
+              overview, architecture, key components, and database schema.
+            </p>
+          </div>
+          <div>
+            <h3>Transfer</h3>
+            <p>
+              Onboarding docs, design documents, and system overviews are everyday writing on
+              any engineering team. The rule I took from this project: if I can't describe a
+              component's job in one sentence, the design probably needs work, not just the
+              doc.
+            </p>
+          </div>
+        </div>
+        <div class="artifact-links">
+          <a class="btn ghost" href="https://github.com/hashemalo/crossie" target="_blank" rel="noopener">View the repository →</a>
+        </div>
+      </article>
+
+      <!-- 5. RBZI -->
+      <article class="artifact" id="rbzi">
+        <header>
+          <div>
+            <p class="eyebrow">Artifact 5 · Language tool + design plan</p>
+            <h2>RBZI: turning Arabizi into Arabic script</h2>
+          </div>
+        </header>
+        <p class="meta">2025 · Python, SQLite, Swift (planned) · Audience: Arabic speakers who type in Latin letters; iOS developers</p>
+        <ul class="tags">
+          <li class="value">Build to understand</li>
+          <li class="value">Write for the reader</li>
+          <li>NLP</li><li>Design planning</li><li>Language &amp; culture</li>
+        </ul>
+
+        <div class="translit" aria-label="Transliteration examples">
+          <div class="src">3arabi<small>Arabizi</small></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="dst">عربي<small>Arabic script</small></div>
+          <div class="src">7abibi<small>Arabizi</small></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="dst">حبيبي<small>Arabic script</small></div>
+        </div>
+
+        <div class="context">
+          <div>
+            <h3>Background</h3>
+            <!-- CONFIRM: personal connection to Arabizi; edit to match your experience -->
+            <p>
+              Many Arabic speakers text in “Arabizi,” using Latin letters and numbers for
+              sounds English doesn't have (3 for ع, 7 for ح). It's how a lot of real
+              conversation happens, but standard keyboards and tools don't support it. RBZI
+              converts Arabizi to Arabic script using a 25,000+ word mapping plus
+              character rules that change depending on where a letter falls in a word.
+            </p>
+          </div>
+          <div>
+            <h3>What I learned</h3>
+            <p>
+              Language data is messy because people are inconsistent, and a good tool has to
+              respect how people actually write instead of how a textbook says they should.
+              Before writing any Swift, I wrote an iOS architecture plan, and that taught me
+              how much a written plan surfaces early, from file layout to which data the
+              app and the keyboard extension must share.
+            </p>
+          </div>
+          <div>
+            <h3>Skills</h3>
+            <p>
+              Rule-based NLP; building a lexicon from research corpora; surveying prior
+              tools before building; writing a design plan with a component tree and
+              responsibilities before implementation.
+            </p>
+          </div>
+          <div>
+            <h3>Transfer</h3>
+            <p>
+              Designing for how real users behave, not an idealized user, applies to any
+              product or document. Writing the plan before the code is the same discipline
+              as outlining before drafting a report.
+            </p>
+          </div>
+        </div>
+        <div class="artifact-links">
+          <a class="btn ghost" href="https://github.com/hashemalo/RBZI" target="_blank" rel="noopener">View the repository →</a>
+        </div>
+      </article>
+
+      <!-- 6. Research agenda -->
+      <article class="artifact" id="agenda">
+        <header>
+          <div>
+            <p class="eyebrow">Artifact 6 · Workplace writing</p>
+            <h2>A research agenda written for a mentor</h2>
+          </div>
+        </header>
+        <p class="meta">Fall 2026 · Google Docs · Audience: a research mentor with little time and no day-to-day context</p>
+        <ul class="tags">
+          <li class="value">Write for the reader</li>
+          <li class="value">Honesty over a good story</li>
+          <li>Plain language</li><li>Status reporting</li><li>Professional communication</li>
+        </ul>
+
+        <p>
+          For a semester-long project on whether language models' reasoning can be monitored,
+          I kept a living document for my mentor with five tabs: <em>Goal</em>, <em>Setup and
+          glossary</em>, <em>Results so far</em>, <em>Daily updates</em>, and <em>Open
+          questions for mentor</em>. Every daily update follows the same six-line format,
+          newest first:
+        </p>
+
+        <div class="template" aria-label="Six-line daily update format">
+          <b>Ran:</b> what I did today, in one sentence<br />
+          <b>Result:</b> the number or observation, with no interpretation yet<br />
+          <b>Means:</b> what it tells us, in plain language<br />
+          <b>Plan change:</b> what I'm doing differently because of it (or “none”)<br />
+          <b>Next:</b> the next concrete step<br />
+          <b>Asks:</b> what I need from you, if anything
+        </div>
+
+        <div class="context">
+          <div>
+            <h3>Background</h3>
+            <p>
+              My mentor reads updates between other commitments. Early on, my updates were long
+              narratives that buried the one thing I needed from them. The format came out of
+              that problem: it splits <em>what happened</em> from <em>what it means</em>, and it
+              always ends with a clear ask.
+            </p>
+          </div>
+          <div>
+            <h3>What I learned</h3>
+            <p>
+              A fixed format is a kindness to the reader. Because “Result” and “Means” are
+              separate lines, I can't slip interpretation into the data. A glossary tab lets me
+              write plainly without stopping to define every term. And a dedicated “Open
+              questions” tab turned vague worries into questions my mentor could answer.
+            </p>
+          </div>
+          <div>
+            <h3>Skills</h3>
+            <p>
+              Audience analysis; plain-language writing; reusable document templates;
+              separating evidence from claims; asking for help in a form someone can act on.
+            </p>
+          </div>
+          <div>
+            <h3>Transfer</h3>
+            <p>
+              This is the stand-up update, the weekly status report, and the executive summary,
+              which are probably the most common professional writing I'll do. The six-line
+              format would work unchanged for a manager, a client, or a team channel.
+            </p>
+          </div>
+        </div>
+        <p class="meta" style="margin-top:1rem">The document itself is private to my mentor and me, so the format is reproduced here instead.</p>
+      </article>
+
+      <div class="next-prev">
+        <a class="btn ghost" href="/engl393">← Home</a>
+        <a class="btn primary" href="/engl393/essay">Continue to the reflective essay →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Hashem Alomar · ENGL393, University of Maryland</span>
+      <span>
+        <a href="https://github.com/hashemalo" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="mailto:halomar@umd.edu">halomar@umd.edu</a> ·
+        <a href="/">Main site</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
